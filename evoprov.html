@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Övningsprov evolution</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F1F0EC;--paper:#FFFFFF;--ink:#1D2B3A;--soft:#5A6878;--line:#DDDAD3;--e:#7A5A2E;--ok:#2F8A5E;--okbg:#E6F4EC;--no:#B8402F;--nobg:#FBEAE7;--hl:#FFF4E6}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#161E26;--paper:#1F2933;--ink:#E9EFF4;--soft:#AAB8C5;--line:#33414E;--e:#D9B27A;--ok:#5CC08F;--okbg:#1D3A2C;--no:#F08A7A;--nobg:#3E2420;--hl:#3A2F1F}}
+:root[data-theme="dark"]{--bg:#161E26;--paper:#1F2933;--ink:#E9EFF4;--soft:#AAB8C5;--line:#33414E;--e:#D9B27A;--ok:#5CC08F;--okbg:#1D3A2C;--no:#F08A7A;--nobg:#3E2420;--hl:#3A2F1F}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Lexend",Verdana,"Segoe UI",sans-serif;line-height:1.55;font-size:1.05rem}
+.wrap{max-width:42rem;margin:0 auto;padding:2rem 16px 4rem}
+a.back{color:var(--soft);text-decoration:none}
+h1{font-size:2.1rem;margin:.6rem 0 .3rem}
+h2{font-size:1.5rem;margin:2.4rem 0 .4rem;color:var(--e)}
+.lead{color:var(--soft);margin:0 0 1rem}
+.card{background:var(--paper);border:2px solid var(--line);border-radius:18px;padding:1.1rem 1.2rem;margin:1rem 0}
+.info{border-left:10px solid var(--e)}
+.q b.n{color:var(--e);margin-right:.3rem}
+.lvl{float:right;font-size:.85rem;font-weight:700;color:var(--soft);border:1px solid var(--line);border-radius:999px;padding:0 .6rem}
+.opts label{display:flex;gap:.6rem;align-items:flex-start;padding:.55rem .7rem;margin:.35rem 0;border:2px solid var(--line);border-radius:12px;cursor:pointer}
+.opts input{margin-top:.35rem;transform:scale(1.2)}
+.opts label.r{border-color:var(--ok);background:var(--okbg)}
+.opts label.w{border-color:var(--no);background:var(--nobg)}
+.fb{margin-top:.5rem;font-size:.95rem;display:none}
+.fb.show{display:block}
+input[type=text]{font:inherit;padding:.5rem .7rem;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:9rem}
+textarea{font:inherit;width:100%;min-height:9rem;padding:.7rem;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);resize:vertical}
+textarea:focus,input:focus{outline:3px solid var(--e);outline-offset:1px}
+.btn{font:inherit;font-weight:700;font-size:1.1rem;border:0;border-radius:14px;padding:.8rem 1.3rem;background:var(--e);color:#fff;cursor:pointer;margin:.4rem .4rem .4rem 0}
+.btn.sec{background:transparent;color:var(--ink);border:2px solid var(--line)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .btn:not(.sec){color:#161E26}}
+:root[data-theme="dark"] .btn:not(.sec){color:#161E26}
+.score{font-size:1.4rem;font-weight:700}
+.model{display:none;margin-top:.8rem;background:var(--hl);border-radius:12px;padding:.8rem 1rem;font-size:.95rem}
+.model.show{display:block}
+.model p{margin:.3rem 0}
+.hint{font-size:.92rem;color:var(--soft);margin:.3rem 0 .5rem}
+.timer{position:sticky;top:0;z-index:5;background:var(--bg);padding:.5rem 0;font-weight:700;color:var(--soft);border-bottom:1px solid var(--line)}
+#copied{color:var(--ok);font-weight:700;display:none}
+ul{padding-left:1.2rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="index.html">← Till startsidan</a>
+<h1>Övningsprov – evolution</h1>
+<p class="lead">Inför biologiprovet fredag 11/12. Gör det som ett riktigt prov: inga anteckningar, ingen bok, mobilen bara till provet.</p>
+
+<div class="card info">
+<b>Så går det till</b>
+<ul>
+<li><b>Del 1</b> (ca 12 min): kryssfrågor och två beräkningar. Rättas direkt när du trycker på knappen.</li>
+<li><b>Del 2</b> (ca 30 min): skriv förklaringar som på ett riktigt prov. Frågorna är märkta med vilken nivå de kan ge (E, C, A).</li>
+<li>När du är klar: tryck <b>Kopiera mina svar</b> och skicka texten till mamma, så blir del 2 bedömd.</li>
+<li>Dina svar sparas i telefonen medan du skriver, så du kan ta en paus.</li>
+</ul>
+<button class="btn sec" id="startT">Starta klockan (45 min)</button>
+</div>
+<div class="timer" id="timer" hidden></div>
+
+<h2>Del 1 – kryss och beräkningar</h2>
+<div id="del1"></div>
+<button class="btn" id="check1">Rätta del 1</button>
+<div class="card" id="res1" hidden></div>
+
+<h2>Del 2 – förklara och resonera</h2>
+<p class="hint">Skriv hela meningar. Använd biologiska begrepp. För C och A: förklara <i>varför</i>, koppla ihop orsak och verkan, och ge exempel.</p>
+<div id="del2"></div>
+
+<h2>Klar?</h2>
+<div class="card">
+<p>1. Tryck på knappen. Dina svar kopieras.<br>2. Klistra in i ett meddelande till mamma.<br>3. Efter det kan du titta på modellsvaren.</p>
+<button class="btn" id="copy">Kopiera mina svar</button> <span id="copied">Kopierat ✓</span>
+<button class="btn sec" id="showModel">Visa modellsvar för del 2</button>
+<textarea id="out" readonly hidden></textarea>
+</div>
+</div>
+
+<script>
+const KEY = 'edgar-evoprov-v1';
+const MC = [
+ ['p1','Vilket år publicerade Darwin sin bok om arternas uppkomst?',['1759','1809','1859','1959'],2,'1859.'],
+ ['p1','Vad krävs för att naturligt urval ska kunna förändra en egenskap i en population?',['Att individerna försöker anpassa sig','Att det finns ärftlig variation i egenskapen','Att alla individer är lika','Att miljön är oförändrad'],1,'Utan ärftlig variation finns inget att välja mellan, och inget förs vidare.'],
+ ['p2','Vilken av dessa är en abiotisk faktor?',['Konkurrens om föda','Rovdjur','Låg temperatur','Parasiter'],2,'Abiotisk = icke-levande, t.ex. temperatur, vatten, ljus.'],
+ ['p2','Hajar (fiskar) och delfiner (däggdjur) har liknande kroppsform. Vad kallas det?',['Sexuell selektion','Konvergent evolution','Genetisk drift','Disruptivt urval'],1,'Liknande miljö ger liknande anpassningar hos grupper som inte är nära släkt.'],
+ ['p3','I experimentet med påfågelögon blev 3 % av fjärilarna med ögonfläckar uppätna, men 35 % av dem utan. Vad visar det?',['Ögonfläckarna skyddar mot fåglar','Det väsande ljudet skyddar mot fåglar','Fåglar föredrar fjärilar med ögonfläckar','Färgen spelar ingen roll'],0,'Ögonfläckarna skrämmer fåglarna. Ljudet hade däremot ingen effekt.'],
+ ['p4','Barn med medelvikt vid födseln har lägst dödlighet. Vilken typ av urval är det?',['Riktat','Stabiliserande','Disruptivt','Sexuell selektion'],1,'Mitten gynnas, ytterligheterna missgynnas.'],
+ ['p5','Hane A lever 3 år och får 5 ungar per år. Hane B lever 6 år och får 2 ungar per år. Vem har högst fitness?',['A','B','Lika'],0,'A får 15 ungar och B 12. Fitness = fortplantningsframgång, inte livslängd.'],
+ ['p6','Vilken är rätt ordning i artbildning?',['Reproduktiv isolering → geografisk isolering','Geografisk isolering → reproduktiv isolering','Mutation → konvergent evolution','Sexuell selektion → drift'],1,'Först skiljs populationerna åt, sedan utvecklas de så olika att de inte kan para sig.'],
+ ['p6','Vilket artbegrepp kan användas för bakterier som förökar sig könlöst?',['Det biologiska','Det fylogenetiska','Inget'],1,'Det biologiska kräver sexuell fortplantning. Det fylogenetiska bygger på gemensam förfader.'],
+ ['p6','Vad betyder att en art är endemisk?',['Den är utrotningshotad','Den finns bara i ett begränsat område','Den har nyss bildats','Den förökar sig könlöst'],1,'T.ex. silversvärdsväxterna på Hawaii.'],
+ ['p7','Vad fanns i kolven efter en vecka i Millers försök?',['Celler','DNA','Aminosyror','Bakterier'],2,'Livets byggstenar kan bildas spontant under förhållanden som på den tidiga jorden.'],
+ ['p7','Varför tror man att RNA kom före DNA?',['RNA är större','RNA kan både bära information och fungera som enzym','RNA finns bara i bakterier','DNA kan inte kopieras'],1,'RNA kan katalysera reaktioner och kopiera sig utan proteiner.'],
+ ['p8','Hur bildades den järnmalm vi bryter i dag?',['Av meteoriter','När syre från fotosyntesen reagerade med järn i haven','Av vulkanutbrott','Av döda djur'],1,'Syret bildade svårlösliga järnmineraler som föll ut på havsbotten.'],
+ ['p8','Vad är skillnaden mellan en hypotes och en teori?',['Ingen skillnad','En teori är en gissning, en hypotes är bevisad','En teori består av många hypoteser med starkt stöd som förklarar många observationer','En hypotes kan inte testas'],2,'Teori i vetenskaplig betydelse är det starkaste vi har.'],
+ ['p9','I vilken situation får genetisk drift störst betydelse?',['I en mycket stor population','I en mycket liten population','När urvalet är starkt','När det finns många mutationer'],1,'I små populationer kan slumpen snabbt ändra allelfrekvenserna.'],
+ ['p9','Vilken evolutionär mekanism är den enda som skapar helt ny genetisk variation?',['Naturligt urval','Genetisk drift','Mutationer','Genflöde'],2,'Alla alleler har någon gång uppstått genom mutationer.']
+];
+const NUM = [
+ ['p9','I en population med 200 individer har 98 genotypen AA, 84 Aa och 18 aa. Beräkna allelfrekvensen för A. Svara med decimaltal (t.ex. 0,5).',0.70,0.005,'Antal alleler: 400. A: (98·2 + 84)/400 = 280/400 = <b>0,70</b>.'],
+ ['p9','En population är i Hardy-Weinbergjämvikt. Allelfrekvensen för a är 0,4. Hur stor andel är heterozygoter (Aa)? Svara med decimaltal.',0.48,0.005,'p = 0,6, q = 0,4. Aa = 2pq = 2 · 0,6 · 0,4 = <b>0,48</b>.']
+];
+const PASSNAME = {p1:'Pass 1 (Darwin, variation)',p2:'Pass 2 (naturligt urval, konvergent evolution)',p3:'Pass 3 (selektionstryck, påfågelöga)',p4:'Pass 4 (typer av urval)',p5:'Pass 5 (sexuell selektion, fitness)',p6:'Pass 6 (artbildning, artbegrepp)',p7:'Pass 7 (tidiga jorden, Miller, RNA)',p8:'Pass 8 (första cellerna, syre, fakta–teori)',p9:'Pass 9 (Hardy-Weinberg, drift)'};
+const OPEN = [
+ ['ECA','Naturligt urval i en ny situation',
+  'I en skog lever en skalbaggsart som finns i två färger: gröna och bruna. Färgen är ärftlig. Skogsbotten är brun, och skalbaggarna äts av fåglar som letar med synen.<br>Förklara hur andelen gröna och bruna skalbaggar troligen förändras under många generationer. Använd begreppen <b>variation</b>, <b>selektionstryck</b>, <b>fitness</b> och <b>anpassning</b>.',
+  ['<b>E:</b> Fåglarna ser de gröna lättare och äter dem. De bruna överlever oftare och får fler ungar, så de bruna blir vanligare.',
+   '<b>C:</b> Det finns ärftlig variation i färg. Fåglarna ger ett selektionstryck: bruna är kamouflerade mot brun mark, överlever oftare och får fler ungar, alltså högre fitness. Eftersom färgen ärvs blir andelen bruna större för varje generation. Populationen blir bättre anpassad – brun färg är en anpassning (kamouflage). Det är ett riktat urval.',
+   '<b>A:</b> Som C, plus nyansering: förändringen sker successivt över generationer och individerna själva förändras inte. Om miljön ändras (t.ex. grönt mossa­täcke) kan urvalet byta riktning. Andra selektionstryck kan också spela in, t.ex. partnerval eller temperatur, så resultatet blir en kompromiss.']],
+ ['EC','Typer av urval',
+  'Hos en fågelart på en ö varierar näbbstorleken. Efter en lång torka finns nästan bara stora, hårda frön kvar.<br>a) Vilken typ av urval sker? Beskriv hur fördelningen av näbbstorlekar förändras.<br>b) Anta i stället att det bara finns mycket små och mycket stora frön, men inga mellanstora. Vilken typ av urval sker då, och vad kan det leda till på lång sikt?',
+  ['<b>a) E:</b> Riktat urval. Fåglar med stora näbbar klarar sig bättre, så medelvärdet förskjuts mot större näbbar. <b>C:</b> Fåglar med stora näbbar kan knäcka de hårda fröna, överlever och får fler ungar. Eftersom näbbstorleken är ärftlig flyttas hela kurvan åt höger generation för generation.',
+   '<b>b) E:</b> Disruptivt urval – båda ytterligheterna gynnas. <b>C:</b> Mellanstora näbbar passar ingen av fröstorlekarna, så de missgynnas. Variationen ökar och populationen kan delas i två grupper. Om grupperna med tiden slutar para sig med varandra (reproduktiv isolering) kan två arter bildas – som Darwinfinkarna.']],
+ ['CA','Sexuell selektion och experiment',
+  'Hos en fiskart har hanarna starka färger som gör att rovfiskar lättare upptäcker dem.<br>a) Förklara hur färgerna ändå kan bli vanligare i populationen.<br>b) Beskriv ett experiment som kan testa din förklaring. Ange hypotes, hur du gör, kontrollgrupp och vilket resultat som skulle stödja hypotesen.',
+  ['<b>a) C:</b> Sexuell selektion: honorna väljer färgstarka hanar. De får para sig oftare och får fler ungar, alltså högre fitness, även om de oftare blir uppätna. Fördelen vid fortplantningen väger tyngre än nackdelen för överlevnaden. Färgen är ett ornament. <b>A:</b> Resonerar om avvägningen: om rovtrycket blir mycket starkt kan urvalet i stället gynna blekare hanar, så färgen är en kompromiss mellan två selektionstryck.',
+   '<b>b) C:</b> Hypotes: honorna föredrar färgstarka hanar. Låt honor välja mellan hanar vars färg förstärkts och hanar vars färg dämpats (t.ex. med ljus/filter eller färg). Kontrollgrupp: hanar som hanteras likadant men behåller sin naturliga färg. Om honorna väljer de färgstarka oftare stöds hypotesen. <b>A:</b> Förklarar varför kontrollgruppen behövs (för att utesluta att själva hanteringen påverkar), att flera upprepningar behövs, och att ett resultat stödjer men inte bevisar hypotesen – som i experimentet med paradisänkan.']],
+ ['ECA','Artbildning',
+  'En population ödlor lever i en dal. En flod ändrar lopp och delar dalen i två delar. Den ena delen blir torr och sandig, den andra fuktig och skogig.<br>a) Beskriv hur två nya arter kan bildas.<br>b) Hur skulle du avgöra om de två grupperna har blivit två arter? Utgå från något av artbegreppen och beskriv ett problem med det.',
+  ['<b>a) E:</b> Floden isolerar grupperna. De utvecklas åt olika håll och blir till slut två arter. <b>C:</b> Steg 1, geografisk isolering: floden är en barriär så grupperna kan inte para sig. Steg 2: miljöerna ger olika selektionstryck (t.ex. färg, vattenhushållning, föda), så olika egenskaper gynnas. Mutationer och drift gör också att grupperna skiljer sig. Till slut är de reproduktivt isolerade – de kan inte få fruktsam avkomma även om de möts.',
+   '<b>b) C:</b> Biologiska artbegreppet: om ödlor från de två grupperna inte kan få fruktsam avkomma är de två arter. Problem: grupperna lever åtskilda, så man vet inte om de skulle para sig i naturen. <b>A:</b> Jämför med andra artbegrepp: taxonomiska (minst två utseendemässiga skillnader) är lätt att använda men subjektivt; fylogenetiska bygger på släktskap/DNA. Inget begrepp är perfekt, därför används de efter syfte.']],
+ ['ECA','Syret och livets utveckling',
+  'Förklara hur fotosyntesens uppkomst förändrade jorden och livets utveckling. Ta med atmosfären, syrekatastrofen och cellandningen.',
+  ['<b>E:</b> Fotosyntetiserande bakterier började bilda syre. Syret var giftigt för många organismer som dog ut. Senare kunde organismer använda syret i cellandningen.',
+   '<b>C:</b> Den tidiga atmosfären hade nästan inget syre (mest vattenånga, koldioxid, kvävgas). Fotosyntesen tog upp koldioxid och släppte ut syre. Först reagerade syret med järn i haven och bildade järnmalm, sedan ökade syret i atmosfären. Syre var giftigt för de flesta dåtida organismer – syrekatastrofen, det första massutdöendet. Syret bröt ner metan, så jorden kyldes. Organismer som klarade syret kunde använda det i cellandningen och få ut mycket mer energi.',
+   '<b>A:</b> Kopplar ihop: fotosyntes och cellandning bildar ett kretslopp där den enas produkter är den andras råvaror. Mer energi från cellandning gjorde det möjligt med större och mer komplexa celler och flercelliga organismer. Visar att livet själv förändrade miljön, som sedan gav nya selektionstryck.']],
+ ['CA','Hardy-Weinberg och evolution',
+  'a) Vad är den genetiska definitionen av evolution?<br>b) Hardy-Weinbergs lag gäller bara om fem villkor är uppfyllda. Nämn villkoren.<br>c) Förklara varför villkoren nästan aldrig är uppfyllda i verkligheten, och vad det betyder för evolutionen. Ge ett exempel.',
+  ['<b>a) E/C:</b> Evolution sker när allel- och genotypfrekvenserna i en population förändras.',
+   '<b>b) C:</b> Slumpmässig parning, mycket (oändligt) stor population, ingen in- eller utvandring, inga mutationer, inget urval.',
+   '<b>c) C:</b> Populationer är aldrig oändligt stora (genetisk drift), mutationer uppstår hela tiden, individer flyttar (genflöde) och urval sker nästan alltid. Därför förändras allelfrekvenserna – evolution pågår hela tiden. <b>A:</b> Varje brutet villkor motsvarar en evolutionär mekanism. Exempel: i den lilla svenska vargstammen sker inavel (ej slumpmässig parning) och drift, vilket ökat skadliga recessiva alleler; nya vargar från Finland ger genflöde. Bara urval leder till bättre anpassning – de andra ändrar frekvenserna slumpmässigt.']],
+ ['CA','”Evolution är bara en teori”',
+  'En kompis säger: ”Evolution är ju bara en teori, så det är inte säkert att den stämmer.”<br>Bemöt påståendet. Förklara skillnaden mellan fakta, hypotes och teori i vetenskapen.',
+  ['<b>C:</b> I vardagsspråk betyder teori en gissning, men i vetenskapen är en teori en stor förklaring som består av många hypoteser med starkt stöd. Fakta är observationer som testats så många gånger att de inte ifrågasätts. En hypotes är en förklaring som går att testa. Att evolution har skett är fakta (fossil, DNA-likheter, observerad förändring som laktostolerans). Evolutionsteorin förklarar <i>hur</i> det sker.',
+   '<b>A:</b> Nyanserar: en teori kan aldrig bevisas helt men kan förändras när ny kunskap kommer – evolutionsteorin har kompletterats med genetik, drift och reproduktiv isolering sedan Darwin. Att den förändras är vetenskapens styrka, inte en svaghet.']]
+];
+
+let S = {mc:{}, num:{}, open:{}, checked:false, t0:null};
+try { const o = JSON.parse(localStorage.getItem(KEY) || 'null'); if (o) S = Object.assign(S, o); } catch (e) {}
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+
+const d1 = document.getElementById('del1');
+let qn = 0;
+MC.forEach((q,i) => {
+  qn++;
+  const c = document.createElement('div'); c.className = 'card q';
+  c.innerHTML = '<p><b class="n">' + qn + '.</b>' + q[1] + '</p><div class="opts">' +
+    q[2].map((o,j) => '<label><input type="radio" name="mc' + i + '" value="' + j + '"' + (S.mc[i]===j?' checked':'') + '><span>' + o + '</span></label>').join('') +
+    '</div><div class="fb" id="fbm' + i + '"></div>';
+  d1.appendChild(c);
+  c.querySelectorAll('input').forEach(inp => inp.addEventListener('change', () => { S.mc[i] = +inp.value; save(); }));
+});
+NUM.forEach((q,i) => {
+  qn++;
+  const c = document.createElement('div'); c.className = 'card q';
+  c.innerHTML = '<p><b class="n">' + qn + '.</b>' + q[1] + '</p><input type="text" inputmode="decimal" id="num' + i + '" value="' + (S.num[i]||'') + '" aria-label="Svar"><div class="fb" id="fbn' + i + '"></div>';
+  d1.appendChild(c);
+  c.querySelector('input').addEventListener('input', e => { S.num[i] = e.target.value; save(); });
+});
+function parseNum(s){ s = String(s||'').replace(',', '.').replace(/[^0-9.\-]/g,''); const v = parseFloat(s); return isNaN(v) ? null : v; }
+
+function check1(){
+  let ok = 0, wrong = [];
+  MC.forEach((q,i) => {
+    const labels = document.querySelectorAll('input[name=mc' + i + ']');
+    labels.forEach(l => l.parentElement.classList.remove('r','w'));
+    labels[q[3]].parentElement.classList.add('r');
+    const fb = document.getElementById('fbm' + i);
+    if (S.mc[i] === q[3]) { ok++; fb.innerHTML = '✓ ' + q[4]; }
+    else { if (S.mc[i] !== undefined) labels[S.mc[i]].parentElement.classList.add('w'); fb.innerHTML = '✗ Rätt svar: <b>' + q[2][q[3]] + '</b>. ' + q[4]; wrong.push(q[0]); }
+    fb.classList.add('show');
+  });
+  NUM.forEach((q,i) => {
+    const v = parseNum(S.num[i]); const fb = document.getElementById('fbn' + i);
+    if (v !== null && Math.abs(v - q[2]) <= q[3]) { ok++; fb.innerHTML = '✓ ' + q[4]; }
+    else { fb.innerHTML = '✗ ' + q[4]; wrong.push(q[0]); }
+    fb.classList.add('show');
+  });
+  S.checked = true; S.score1 = ok; S.wrong1 = wrong; save();
+  const tot = MC.length + NUM.length;
+  const reps = [...new Set(wrong)].map(p => PASSNAME[p]);
+  const r = document.getElementById('res1'); r.hidden = false;
+  r.innerHTML = '<div class="score">Del 1: ' + ok + ' av ' + tot + ' rätt</div>' +
+    (reps.length ? '<p>Titta igen på evolutionssidan:</p><ul>' + reps.map(x => '<li>' + x + '</li>').join('') + '</ul>' : '<p>Alla rätt! 🎉</p>') +
+    '<p>Fortsätt med del 2.</p>';
+}
+document.getElementById('check1').addEventListener('click', check1);
+if (S.checked) check1();
+
+const d2 = document.getElementById('del2');
+OPEN.forEach((q,i) => {
+  const c = document.createElement('div'); c.className = 'card q';
+  c.innerHTML = '<span class="lvl">' + q[0].split('').join(' / ') + '</span><p><b class="n">' + (i+1) + '.</b><b>' + q[1] + '</b></p><p>' + q[2] + '</p>' +
+    '<textarea id="ta' + i + '" aria-label="Ditt svar på fråga ' + (i+1) + '">' + (S.open[i]||'').replace(/</g,'&lt;') + '</textarea>' +
+    '<div class="model" id="mod' + i + '"><b>Modellsvar</b>' + q[3].map(x => '<p>' + x + '</p>').join('') + '</div>';
+  d2.appendChild(c);
+  c.querySelector('textarea').addEventListener('input', e => { S.open[i] = e.target.value; save(); });
+});
+
+function strip(h){ const t = document.createElement('div'); t.innerHTML = h.replace(/<br>/g,'\n'); return t.textContent; }
+document.getElementById('copy').addEventListener('click', async () => {
+  if (!S.checked) check1();
+  const tot = MC.length + NUM.length;
+  let s = 'ÖVNINGSPROV EVOLUTION – Edgars svar\n\nDel 1: ' + S.score1 + ' av ' + tot + ' rätt\n';
+  const fel = [];
+  MC.forEach((q,i) => { if (S.mc[i] !== q[3]) fel.push('  Fråga ' + (i+1) + ': svarade "' + (S.mc[i]===undefined ? 'inget' : q[2][S.mc[i]]) + '"'); });
+  NUM.forEach((q,i) => { if (!(parseNum(S.num[i]) !== null && Math.abs(parseNum(S.num[i]) - q[2]) <= q[3])) fel.push('  Fråga ' + (MC.length+i+1) + ': svarade "' + (S.num[i]||'inget') + '"'); });
+  if (fel.length) s += 'Fel:\n' + fel.join('\n') + '\n';
+  s += '\nDel 2:\n';
+  OPEN.forEach((q,i) => { s += '\n' + (i+1) + '. ' + q[1] + ' (' + q[0].split('').join('/') + ')\n' + ((S.open[i]||'').trim() || '(inget svar)') + '\n'; });
+  const out = document.getElementById('out'); out.value = s;
+  let done = false;
+  try { await navigator.clipboard.writeText(s); done = true; } catch (e) {}
+  if (!done) { out.hidden = false; out.focus(); out.select(); try { done = document.execCommand('copy'); } catch (e) {} }
+  const cp = document.getElementById('copied'); cp.style.display = 'inline'; cp.textContent = done ? 'Kopierat ✓' : 'Markera texten nedan och kopiera';
+});
+document.getElementById('showModel').addEventListener('click', () => {
+  document.querySelectorAll('.model').forEach(m => m.classList.add('show'));
+  document.getElementById('mod0').scrollIntoView({behavior:'smooth', block:'center'});
+});
+
+const tb = document.getElementById('timer');
+function tick(){
+  if (!S.t0) return;
+  const left = 45*60 - Math.floor((Date.now() - S.t0)/1000);
+  tb.hidden = false;
+  tb.textContent = left > 0 ? '⏱ ' + Math.floor(left/60) + ':' + String(left%60).padStart(2,'0') + ' kvar' : '⏱ Tiden är ute – gör klart frågan du håller på med.';
+}
+document.getElementById('startT').addEventListener('click', () => { S.t0 = Date.now(); save(); tick(); });
+setInterval(tick, 1000); tick();
+</script>
+</body>
+</html>
