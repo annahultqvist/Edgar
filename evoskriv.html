@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Skriv längre svar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F1F0EC;--paper:#FFFFFF;--ink:#1D2B3A;--soft:#5A6878;--line:#DDDAD3;--e:#7A5A2E;--ok:#2F8A5E;--okbg:#E6F4EC;--no:#B8402F;--nobg:#FBEAE7;--hl:#FFF4E6;--E:#3566B8;--C:#2F8A5E;--A:#B8467C}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#161E26;--paper:#1F2933;--ink:#E9EFF4;--soft:#AAB8C5;--line:#33414E;--e:#D9B27A;--ok:#5CC08F;--okbg:#1D3A2C;--no:#F08A7A;--nobg:#3E2420;--hl:#3A2F1F;--E:#7FA6E8;--C:#5CC08F;--A:#EB86B6}}
+:root[data-theme="dark"]{--bg:#161E26;--paper:#1F2933;--ink:#E9EFF4;--soft:#AAB8C5;--line:#33414E;--e:#D9B27A;--ok:#5CC08F;--okbg:#1D3A2C;--no:#F08A7A;--nobg:#3E2420;--hl:#3A2F1F;--E:#7FA6E8;--C:#5CC08F;--A:#EB86B6}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Lexend",Verdana,"Segoe UI",sans-serif;line-height:1.55;font-size:1.05rem}
+.wrap{max-width:42rem;margin:0 auto;padding:2rem 16px 4rem}
+a.back{color:var(--soft);text-decoration:none}
+h1{font-size:2.1rem;margin:.6rem 0 .3rem}
+h2{font-size:1.5rem;margin:2.2rem 0 .4rem;color:var(--e)}
+.lead{color:var(--soft);margin:0 0 1rem}
+.card{background:var(--paper);border:2px solid var(--line);border-radius:18px;padding:1.1rem 1.2rem;margin:1rem 0}
+.info{border-left:10px solid var(--e)}
+.step{display:flex;gap:.8rem;align-items:flex-start;margin:.7rem 0}
+.tag{flex:none;font-weight:700;color:#fff;border-radius:10px;padding:.15rem .6rem;min-width:2.2rem;text-align:center}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .tag{color:#161E26}}
+:root[data-theme="dark"] .tag{color:#161E26}
+.tE{background:var(--E)}.tC{background:var(--C)}.tA{background:var(--A)}
+.ex{border-radius:12px;padding:.6rem .9rem;margin:.5rem 0;font-size:.97rem;border-left:6px solid}
+.exE{border-color:var(--E)}.exC{border-color:var(--C)}.exA{border-color:var(--A)}
+.ex small{display:block;color:var(--soft);font-weight:700}
+.opts label{display:flex;gap:.6rem;align-items:flex-start;padding:.5rem .7rem;margin:.35rem 0;border:2px solid var(--line);border-radius:12px;cursor:pointer}
+.opts input{margin-top:.35rem;transform:scale(1.2)}
+.opts label.r{border-color:var(--ok);background:var(--okbg)}
+.opts label.w{border-color:var(--no);background:var(--nobg)}
+.fb{font-size:.95rem;margin-top:.3rem}
+.q b.n{color:var(--e);margin-right:.3rem}
+.words{display:inline-block;margin:.4rem 0;font-size:.95rem;font-weight:700}
+.bar{height:10px;border-radius:999px;background:var(--line);overflow:hidden;margin:.2rem 0 .6rem}
+.bar i{display:block;height:100%;width:0;background:var(--no);transition:width .2s}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem;margin:.4rem 0}
+.chip{border:2px solid var(--line);border-radius:999px;padding:.1rem .7rem;font-size:.92rem}
+.chip.on{border-color:var(--ok);background:var(--okbg)}
+.trappa{font-size:.95rem;margin:.5rem 0}
+.trappa div{margin:.25rem 0}
+textarea{font:inherit;width:100%;min-height:11rem;padding:.7rem;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);resize:vertical}
+textarea:focus{outline:3px solid var(--e);outline-offset:1px}
+.self label{display:flex;gap:.6rem;align-items:flex-start;margin:.3rem 0;font-size:.97rem}
+.self input{margin-top:.35rem;transform:scale(1.2)}
+.btn{font:inherit;font-weight:700;font-size:1.1rem;border:0;border-radius:14px;padding:.8rem 1.3rem;background:var(--e);color:#fff;cursor:pointer;margin:.4rem .4rem .4rem 0}
+.btn.sec{background:transparent;color:var(--ink);border:2px solid var(--line)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .btn:not(.sec){color:#161E26}}
+:root[data-theme="dark"] .btn:not(.sec){color:#161E26}
+.model{display:none;margin-top:.8rem;background:var(--hl);border-radius:12px;padding:.8rem 1rem;font-size:.95rem}
+.model.show{display:block}
+.model p{margin:.3rem 0}
+.locked{opacity:.35;pointer-events:none;filter:grayscale(1)}
+.timer{position:sticky;top:0;z-index:5;background:var(--bg);padding:.5rem 0;font-weight:700;color:var(--soft);border-bottom:1px solid var(--line)}
+#copied{color:var(--ok);font-weight:700;display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="index.html">← Till startsidan</a>
+<h1>Skriv längre svar</h1>
+<p class="lead">Evolution · 4 frågor · max 25 minuter. Målet är inte att kunna mer – det är att <b>skriva ut</b> det du redan kan.</p>
+
+<div class="card info">
+<b>Trappan: så blir ett E-svar ett A-svar</b>
+<div class="step"><span class="tag tE">E</span><div><b>Vad händer?</b> Ett påstående med rätt begrepp.</div></div>
+<div class="step"><span class="tag tC">C</span><div><b>Varför?</b> Skriv <i>eftersom …</i> och <i>vilket leder till …</i> Ge ett <b>exempel</b>.</div></div>
+<div class="step"><span class="tag tA">A</span><div><b>Men om …?</b> Vad händer om något ändras? Vad talar emot? Koppla till något annat du lärt dig.</div></div>
+<p style="margin:.8rem 0 .2rem"><b>Samma fråga – tre nivåer:</b> <i>Varför har isbjörnen vit päls?</i></p>
+<div class="ex exE"><small>E</small>Isbjörnar med vit päls syns sämre och överlever bättre.</div>
+<div class="ex exC"><small>C</small>Isbjörnar med ljusare päls syns sämre i snön <b>eftersom</b> de smälter in, <b>vilket leder till</b> att de lättare smyger sig på sälar, får mer mat och föder fler ungar – högre fitness. Pälsfärgen är ärftlig, så den vita färgen har blivit vanligare för varje generation. Det är en anpassning formad av naturligt urval.</div>
+<div class="ex exA"><small>A</small><i>Allt i C-svaret, plus:</i> <b>Men om</b> isen smälter och björnarna jagar mer på land kan den vita pälsen bli en nackdel, och då kan urvalet byta riktning. Pälsen är också en kompromiss – den ska både kamouflera och hålla värmen.</div>
+<p style="margin:.6rem 0 0">Se skillnaden: C-svaret är tre gånger så långt som E-svaret. <b>Ett C-svar är oftast 60–100 ord.</b></p>
+</div>
+
+<div class="card" id="laskoll">
+<b>Läskoll – svara innan du börjar</b>
+<p>1. Vad är det som gör C-svaret bättre än E-svaret?</p>
+<div class="opts" data-k="0" data-r="1">
+<label><input type="radio" name="lk0"> Det har svårare ord</label>
+<label><input type="radio" name="lk0"> Det förklarar varför och ger ett exempel</label>
+<label><input type="radio" name="lk0"> Det är skrivet med punktlistor</label>
+</div><div class="fb" id="lkf0"></div>
+<p>2. Vad lägger du till för att nå A?</p>
+<div class="opts" data-k="1" data-r="2">
+<label><input type="radio" name="lk1"> Fler stavningsrätta meningar</label>
+<label><input type="radio" name="lk1"> En sammanfattning av frågan</label>
+<label><input type="radio" name="lk1"> ”Men om …” – vad som händer om något ändras eller vad som talar emot</label>
+</div><div class="fb" id="lkf1"></div>
+</div>
+
+<div class="timer" id="timer" hidden></div>
+<div id="qs" class="locked"></div>
+
+<div id="end" class="locked">
+<h2>Klar?</h2>
+<div class="card">
+<p>1. Tryck på knappen – dina svar kopieras.<br>2. Skicka till mamma.<br>3. Titta sedan på modellsvaren och jämför.</p>
+<button class="btn" id="copy">Kopiera mina svar</button> <span id="copied">Kopierat ✓</span>
+<button class="btn sec" id="showModel">Visa modellsvar</button>
+<textarea id="out" readonly hidden></textarea>
+</div>
+</div>
+</div>
+
+<script>
+const KEY = 'edgar-evoskriv-v1';
+const Q = [
+ ['Harens vinterpäls', 6,
+  'Skogsharen byter till vit päls på vintern. Klimatet blir varmare, och snön kommer allt senare på hösten och försvinner tidigare på våren. Förklara vad som kan hända med harpopulationen under många generationer.',
+  ['variation','ärftlig','selektionstryck','fitness','generationer','kamouflage'],
+  'Tips för A: Vad händer om klimatet ändras snabbare än populationen hinner anpassa sig?',
+  ['<b>C:</b> Harar varierar i när de byter päls, och tidpunkten är delvis ärftlig. En hare som är vit när marken är brun syns tydligt för rovdjur som räv och lo. Rovdjuren ger alltså ett selektionstryck: harar som byter päls senare på hösten och tidigare på våren överlever oftare och får fler ungar – högre fitness. För varje generation blir de senare bytarna vanligare, så pälsbytet förskjuts i tid (riktat urval).',
+   '<b>A:</b> Men urvalet kräver att det finns ärftlig variation att välja mellan, och det tar många generationer. Om klimatet ändras snabbare än populationen hinner anpassa sig kan den minska kraftigt eller dö ut lokalt. Pälsen är också en kompromiss: tjock vit vinterpäls håller värmen, så ett senare byte kan ge kamouflage men sämre värmeskydd under kalla höstnätter. Där harar med olika egenskaper möts kan genflöde både hjälpa och bromsa anpassningen.']],
+ ['Planera ett experiment', 7,
+  'Hos en fågelart har hanarna en röd fläck på näbben. En forskare tror att honorna väljer hanar med stora röda fläckar. Planera ett experiment som testar hypotesen. Ta med: hypotes, hur du gör, kontrollgrupp, vilket resultat som stödjer hypotesen och varför.',
+  ['hypotes','kontrollgrupp','samma behandling','upprepa','stödjer','sexuell selektion'],
+  'Tips för C: Förklara varför kontrollgruppen behövs. Tips för A: Kan resultatet bevisa hypotesen?',
+  ['<b>C:</b> Hypotes: honorna föredrar hanar med stora röda fläckar. Fånga hanar och dela in dem i tre grupper. Grupp 1 får fläcken förstorad med röd färg, grupp 2 får den förminskad genom att delvis målas över i näbbens färg. Kontrollgruppen fångas, hanteras och målas på samma sätt men med en färg som inte ändrar fläckens storlek. Kontrollgruppen behövs eftersom själva hanteringen och färgen kan påverka honorna – då vet vi att det är fläckens storlek som gör skillnaden. Släpp tillbaka hanarna och räkna hur många honor varje hane parar sig med. Om hanar med förstorade fläckar får flest honor och de med förminskade färst stöds hypotesen.',
+   '<b>A:</b> Använd många hanar per grupp och upprepa försöket, så att slumpen inte avgör. Ett sådant resultat stödjer hypotesen men bevisar den inte – något annat kan samvariera, till exempel att hanar med stora fläckar också sjunger mer. Upplägget liknar experimentet med paradisänkornas stjärtar. Om hypotesen stämmer är fläcken ett ornament som drivs av sexuell selektion.']],
+ ['Bemöt påståendet', 6,
+  'En klasskompis säger: ”Giraffer fick långa halsar för att de sträckte sig efter löv högt upp. Halsen blev lite längre under livet, och sedan fick ungarna längre halsar.” Bemöt påståendet och förklara hur det egentligen går till.',
+  ['nej, eftersom','ärftlig','variation','under livet','naturligt urval','generationer'],
+  'Börja med ”Nej, det stämmer inte eftersom …”. Tips för A: Vilken idé från före Darwin liknar kompisens?',
+  ['<b>C:</b> Nej, det stämmer inte, eftersom egenskaper som en individ skaffar sig under livet inte ärvs – en sträckt hals ändrar inte generna. Det som händer är naturligt urval: giraffer har alltid haft varierande halslängd, och den är delvis ärftlig. När maten längre ner tog slut fick giraffer med lite längre hals mer föda, överlevde oftare och fick fler ungar. Därför blev långa halsar vanligare för varje generation. Individen förändras alltså inte – populationen gör det.',
+   '<b>A:</b> Kompisens idé liknar föreställningen före Darwin om att organismer har inre drivkrafter eller kan utvecklas genom att anstränga sig. Det går inte ihop med genetiken: bara mutationer i könscellerna förs vidare. Halsen kan dessutom ha formats av flera selektionstryck, till exempel att hanar slåss med halsarna (sexuell selektion), och den är en kompromiss eftersom en lång hals kräver högt blodtryck.']],
+ ['Liten population', 6,
+  'Förklara varför genetisk drift och inavel är ett större problem för en hotad art med 50 individer än för en vanlig art med en miljon individer. Ge också förslag på vad man kan göra för att hjälpa den hotade arten.',
+  ['genetisk drift','slump','allelfrekvens','inavel','homozygot','genflöde'],
+  'Tips för C: Ge ett exempel från Sverige. Tips för A: Vad betyder det för artens förmåga att anpassa sig i framtiden?',
+  ['<b>C:</b> Genetisk drift betyder att allelfrekvenserna ändras av slumpen. I en liten population kan en allel försvinna eller bli vanlig på få generationer, eftersom det räcker att några få individer råkar inte få ungar. I en stor population jämnar slumpen ut sig. Med få individer parar sig också släktingar oftare – inavel – vilket gör att fler blir homozygota för skadliga recessiva alleler. Ett exempel är den svenska vargstammen, där inavel gett skelettskador. Man kan hjälpa arten genom genflöde: flytta in individer från andra populationer, som vargar från Finland, eller bygga gröna korridorer mellan populationer, som för jättepandan.',
+   '<b>A:</b> När alleler försvinner minskar den genetiska variationen, och då har det naturliga urvalet mindre att arbeta med. Arten får svårare att anpassa sig om miljön ändras, till exempel vid ett varmare klimat eller en ny sjukdom. Drift och inavel ändrar alltså allelfrekvenserna utan att arten blir bättre anpassad – till skillnad från urval. Genflöde ökar variationen, men om de inflyttade individerna är anpassade till en annan miljö kan det ibland försämra den lokala anpassningen.']]
+];
+const SELF = ['Jag har förklarat <b>varför</b> (eftersom … / vilket leder till …)','Jag har gett ett <b>exempel</b>','Jag har skrivit <b>”men om …”</b> eller vad som talar emot'];
+
+let S = {lk:{}, a:{}, s:{}, t0:null};
+try { const o = JSON.parse(localStorage.getItem(KEY) || 'null'); if (o) S = Object.assign(S, o); } catch (e) {}
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+
+function unlock(){
+  if (S.lk[0] === 1 && S.lk[1] === 2) {
+    document.getElementById('qs').classList.remove('locked');
+    document.getElementById('end').classList.remove('locked');
+    if (!S.t0) { S.t0 = Date.now(); save(); }
+  }
+}
+document.querySelectorAll('#laskoll .opts').forEach(o => {
+  const k = +o.dataset.k, r = +o.dataset.r, labs = o.querySelectorAll('label');
+  function show(j){
+    labs.forEach(l => l.classList.remove('r','w'));
+    labs[j].classList.add(j === r ? 'r' : 'w');
+    document.getElementById('lkf' + k).textContent = j === r ? '✓ Rätt.' : '✗ Läs rutan ovan en gång till och försök igen.';
+  }
+  labs.forEach((l,j) => {
+    const inp = l.querySelector('input');
+    if (S.lk[k] === j) { inp.checked = true; show(j); }
+    inp.addEventListener('change', () => { S.lk[k] = j; save(); show(j); unlock(); });
+  });
+});
+
+const qs = document.getElementById('qs');
+Q.forEach((q,i) => {
+  const c = document.createElement('div'); c.className = 'card q';
+  c.innerHTML = '<p><b class="n">' + (i+1) + '.</b><b>' + q[0] + '</b> <span style="color:var(--soft)">(ca ' + q[1] + ' min)</span></p><p>' + q[2] + '</p>' +
+    '<div class="trappa"><b>Begrepp att använda</b> (blir gröna när du använt dem):</div><div class="chips">' + q[3].map((w,j) => '<span class="chip" id="ch' + i + '_' + j + '">' + w + '</span>').join('') + '</div>' +
+    '<p style="font-size:.95rem;color:var(--soft)">' + q[4] + '</p>' +
+    '<textarea id="ta' + i + '" aria-label="Ditt svar på fråga ' + (i+1) + '"></textarea>' +
+    '<span class="words" id="wc' + i + '">0 ord</span><div class="bar"><i id="br' + i + '"></i></div>' +
+    '<div class="self"><b style="font-size:.95rem">Innan du går vidare – bocka av:</b>' + SELF.map((s,j) => '<label><input type="checkbox" id="sf' + i + '_' + j + '"><span>' + s + '</span></label>').join('') + '</div>' +
+    '<div class="model" id="mod' + i + '"><b>Modellsvar</b>' + q[5].map(x => '<p>' + x + '</p>').join('') + '</div>';
+  qs.appendChild(c);
+  const ta = c.querySelector('textarea'); ta.value = S.a[i] || '';
+  function upd(){
+    const t = ta.value, n = (t.trim().match(/\S+/g) || []).length, low = t.toLowerCase();
+    const wc = document.getElementById('wc' + i), br = document.getElementById('br' + i);
+    br.style.width = Math.min(100, n) + '%';
+    br.style.background = n >= 80 ? 'var(--ok)' : n >= 50 ? 'var(--e)' : 'var(--no)';
+    wc.textContent = n + ' ord' + (n < 50 ? ' – för kort, förklara mer' : n < 80 ? ' – på väg, lägg till exempel eller ”men om …”' : ' – bra längd!');
+    q[3].forEach((w,j) => {
+      const stem = w.toLowerCase().split(/[ ,]+/)[0].replace(/(er|en|et|ar|or|a)$/,'').slice(0, 7);
+      document.getElementById('ch' + i + '_' + j).classList.toggle('on', low.includes(stem));
+    });
+  }
+  ta.addEventListener('input', () => { S.a[i] = ta.value; save(); upd(); }); upd();
+  SELF.forEach((_,j) => {
+    const cb = document.getElementById('sf' + i + '_' + j); cb.checked = !!(S.s[i + '_' + j]);
+    cb.addEventListener('change', () => { S.s[i + '_' + j] = cb.checked; save(); });
+  });
+});
+unlock();
+
+document.getElementById('copy').addEventListener('click', async () => {
+  let s = 'SKRIV LÄNGRE SVAR – Edgars svar\n';
+  if (S.t0) s += 'Tid: ca ' + Math.round((Date.now() - S.t0) / 60000) + ' min\n';
+  Q.forEach((q,i) => {
+    const t = (S.a[i] || '').trim(), n = (t.match(/\S+/g) || []).length;
+    const ck = SELF.map((_,j) => S.s[i + '_' + j] ? '✓' : '–').join(' ');
+    s += '\n' + (i+1) + '. ' + q[0] + ' (' + n + ' ord, egen kontroll varför/exempel/men om: ' + ck + ')\n' + (t || '(inget svar)') + '\n';
+  });
+  const out = document.getElementById('out'); out.value = s;
+  let done = false;
+  try { await navigator.clipboard.writeText(s); done = true; } catch (e) {}
+  if (!done) { out.hidden = false; out.focus(); out.select(); try { done = document.execCommand('copy'); } catch (e) {} }
+  const cp = document.getElementById('copied'); cp.style.display = 'inline'; cp.textContent = done ? 'Kopierat ✓' : 'Markera texten nedan och kopiera';
+});
+document.getElementById('showModel').addEventListener('click', () => {
+  document.querySelectorAll('.model').forEach(m => m.classList.add('show'));
+  document.getElementById('mod0').scrollIntoView({behavior:'smooth', block:'center'});
+});
+
+const tb = document.getElementById('timer');
+function tick(){
+  if (!S.t0 || !S.lk || S.lk[0] !== 1 || S.lk[1] !== 2) return;
+  const left = 25*60 - Math.floor((Date.now() - S.t0)/1000);
+  tb.hidden = false;
+  tb.textContent = left > 0 ? '⏱ ' + Math.floor(left/60) + ':' + String(left%60).padStart(2,'0') + ' kvar' : '⏱ 25 minuter har gått – skriv klart meningen och skicka.';
+}
+setInterval(tick, 1000); tick();
+</script>
+</body>
+</html>
